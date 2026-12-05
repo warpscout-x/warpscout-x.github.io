@@ -1,0 +1,55 @@
+{
+  "name": "WarpScout-X",
+  "identifier": "io.github.warpscout-x.source",
+  "sourceURL": "https://warpscout-x.github.io/apps.json",
+  "website": "https://warpscout-x.github.io/",
+  "description": "Official releases of WarpScout-X for iOS.",
+  "iconURL": "https://warpscout-x.github.io/assets/AppIcon.png",
+  "featuredApps": [
+    "io.github.warpscout-x.app"
+  ],
+  "apps": [
+    {
+      "name": "WarpScout-X",
+      "bundleIdentifier": "io.github.warpscout-x.app",
+      "developerName": "WarpScout-X contributors",
+      "subtitle": "Test Cloudflare WARP endpoints",
+      "localizedDescription": "Check IPv4 Cloudflare WARP endpoints with AmneziaWG, measure connection quality, and export profiles for compatible VPN clients.",
+      "category": "utilities",
+      "iconURL": "https://warpscout-x.github.io/assets/AppIcon.png",
+      "screenshots": [
+        {
+          "imageURL": "https://warpscout-x.github.io/assets/scan-settings.jpg",
+          "width": 353,
+          "height": 768
+        },
+        {
+          "imageURL": "https://warpscout-x.github.io/assets/scan-results.jpg",
+          "width": 353,
+          "height": 768
+        }
+      ],
+      "screenshotURLs": [
+        "https://warpscout-x.github.io/assets/scan-settings.jpg",
+        "https://warpscout-x.github.io/assets/scan-results.jpg"
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05T13:34:22Z",
+          "localizedDescription": "Initial source and ARM64 iOS release of WarpScout-X.\n\nThe iPhone app tests IPv4 Cloudflare WARP endpoints using AmneziaWG and can export individual profiles for compatible clients. The IPA targets iOS 17 or later and requires signing for device installation.\n\nThe linked components' license notices are provided in Third-Party-Notices.txt.\n\nIPA SHA-256: 549b33f2a65a6eb74f97274c1a7a530286f297bfabefc6de2ce315092f0f0c06",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v1.0.0/WarpScout-X-1.0.0.ipa",
+          "size": 9967988,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "minOSVersion": "17.0",
+          "sha256": "549b33f2a65a6eb74f97274c1a7a530286f297bfabefc6de2ce315092f0f0c06"
+        }
+      ]
+    }
+  ]
+}
