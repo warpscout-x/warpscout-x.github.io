@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Redeploy even if the public files are unchanged
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -45,7 +50,7 @@ jobs:
       - name: Stage public files and check the deployed revision
         id: site
         env:
-          EVENT: ${{ github.event_name }}
+          FORCE_DEPLOY: ${{ inputs.force_deploy }}
         run: |
           mkdir -p _site
           cp -r .nojekyll index.html style.css site.js apps.json assets _site/
@@ -56,7 +61,7 @@ jobs:
           cp "$RUNNER_TEMP/site-revision" _site/site-revision.txt
           cached=$(curl --fail --silent --max-time 15 \
             "https://warpscout-x.github.io/site-revision.txt?run=$GITHUB_RUN_ID" || true)
-          if [ "$EVENT" != workflow_dispatch ] && [ "$cached" = "$(cat "$RUNNER_TEMP/site-revision")" ]; then
+          if [ "$FORCE_DEPLOY" != true ] && [ "$cached" = "$(cat "$RUNNER_TEMP/site-revision")" ]; then
             echo "The current site is already published."
             echo 'publish=false' >> "$GITHUB_OUTPUT"
           else

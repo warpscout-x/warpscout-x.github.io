@@ -75,7 +75,8 @@ after long periods without activity. GitHub may delay scheduled runs or disable 
 after 60 days without activity in a public repository.
 
 The workflow compares a fingerprint of all public files against the deployed copy.
-An unchanged poll skips deployment. A manual run redeploys regardless of the fingerprint.
+An unchanged run skips deployment. Select **Redeploy even if the public files are
+unchanged** when starting a manual run to force a fresh deployment.
 If deployment fails after the catalog commit, the next poll can deploy that same
 validated history without re-downloading the IPA.
 
