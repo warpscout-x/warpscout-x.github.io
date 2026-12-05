@@ -39,6 +39,17 @@
       },
       "versions": [
         {
+          "version": "1.1.0",
+          "date": "2026-12-05T17:52:15Z",
+          "localizedDescription": "## Automatic UDP port selection\n\n- The scanner defaults to Auto and validates a working UDP port for each endpoint.\n- Manual single-port scanning remains available.\n- Scan results and exported profiles include the port that passed tunnel validation.\n\nThis release contains the iPhone ARM64 build for iOS 17 and later (build 2).",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v1.1.0/WarpScout-X-1.1.0.ipa",
+          "size": 9984276,
+          "buildVersion": "2",
+          "buildNumber": "2",
+          "minOSVersion": "17.0",
+          "sha256": "4958476590d6a8221a2bec828cf2b345217dacf503c605073a215ec79ad418e5"
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-05T13:34:22Z",
           "localizedDescription": "Initial source and ARM64 iOS release of WarpScout-X.\n\nThe iPhone app tests IPv4 Cloudflare WARP endpoints using AmneziaWG and can export individual profiles for compatible clients. The IPA targets iOS 17 or later and requires signing for device installation.\n\nThe linked components' license notices are provided in Third-Party-Notices.txt.\n\nIPA SHA-256: 549b33f2a65a6eb74f97274c1a7a530286f297bfabefc6de2ce315092f0f0c06",
