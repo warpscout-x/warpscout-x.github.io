@@ -83,7 +83,7 @@ input {
 
 .release { align-items: center; margin-top: 1rem; }
 .release a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: clamp(.65rem, 3vw, 1.5rem); margin-top: .85rem; }
+.screenshots { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: clamp(.65rem, 3vw, 1.5rem); margin-top: .85rem; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .9rem; }
 figcaption { margin-top: .35rem; color: var(--muted); }
@@ -92,4 +92,5 @@ footer nav { gap: .5rem 1rem; }
 
 @media (max-width: 36rem) {
   .clients { flex-direction: column; }
+  .screenshots { grid-template-columns: repeat(2, minmax(0, 15rem)); }
 }
