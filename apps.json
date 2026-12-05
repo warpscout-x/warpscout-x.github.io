@@ -45,6 +45,17 @@
       },
       "versions": [
         {
+          "version": "1.2.0",
+          "date": "2026-12-05T18:14:01Z",
+          "localizedDescription": "## Manual AmneziaWG settings\n\n- Adjust the junk-packet count and size range, and use the default, disabled, or custom first packet.\n- Restore defaults or load the No I1 preset from AmneziaWG settings.\n- Exported profiles retain the settings used to validate each endpoint, even after you edit the scan settings.\n\nThis release contains the iPhone ARM64 build for iOS 17 and later (build 3).",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v1.2.0/WarpScout-X-1.2.0.ipa",
+          "size": 10040788,
+          "buildVersion": "3",
+          "buildNumber": "3",
+          "minOSVersion": "17.0",
+          "sha256": "338bbd4b82dc15fcd5159c74a2295441558ed9d08628a578e85fb791348b3d02"
+        },
+        {
           "version": "1.1.0",
           "date": "2026-12-05T17:52:15Z",
           "localizedDescription": "## Automatic UDP port selection\n\n- The scanner defaults to Auto and validates a working UDP port for each endpoint.\n- Manual single-port scanning remains available.\n- Scan results and exported profiles include the port that passed tunnel validation.\n\nThis release contains the iPhone ARM64 build for iOS 17 and later (build 2).",
