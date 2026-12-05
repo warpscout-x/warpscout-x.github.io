@@ -48,18 +48,27 @@
 
     <section aria-labelledby="screenshots">
       <h2 id="screenshots">Screenshots</h2>
-      <div class="screenshots">
+      <div class="gallery-controls" hidden>
+        <button id="screenshot-previous" type="button" aria-controls="screenshot-gallery">Previous</button>
+        <span id="screenshot-status" role="status"></span>
+        <button id="screenshot-next" type="button" aria-controls="screenshot-gallery">Next</button>
+      </div>
+      <div class="screenshots" id="screenshot-gallery">
         <figure>
-          <img src="assets/scan-settings.jpg" width="372" height="768" alt="Scan settings with automatic UDP port selection and custom AmneziaWG settings" loading="lazy">
+          <img src="assets/scan-settings.jpg" width="618" height="1280" alt="Scan settings with automatic UDP port selection and the About button" loading="lazy">
           <figcaption>Scan settings</figcaption>
         </figure>
         <figure>
-          <img src="assets/awg-settings.jpg" width="371" height="768" alt="AmneziaWG packet count, size and first-packet settings" loading="lazy">
+          <img src="assets/awg-settings.jpg" width="618" height="1280" alt="AmneziaWG packet count, size and first-packet settings" loading="lazy">
           <figcaption>AmneziaWG settings</figcaption>
         </figure>
         <figure>
-          <img src="assets/scan-results.jpg" width="371" height="768" alt="Completed scan with endpoint filters, tunnel metrics, and profile sharing" loading="lazy">
+          <img src="assets/scan-results.jpg" width="618" height="1280" alt="Completed scan with endpoint filters, tunnel metrics, and profile sharing" loading="lazy">
           <figcaption>Scan results</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/about.jpg" width="618" height="1280" alt="About screen with app description, version, build, and website link" loading="lazy">
+          <figcaption>About WarpScout-X</figcaption>
         </figure>
       </div>
     </section>

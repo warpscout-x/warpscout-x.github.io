@@ -23,6 +23,26 @@ copy.addEventListener("click", async () => {
   }
 });
 
+const gallery = document.getElementById("screenshot-gallery");
+const frames = [...gallery.querySelectorAll("figure")];
+const galleryStatus = document.getElementById("screenshot-status");
+let screenshot = 0;
+
+function showScreenshot(index) {
+  screenshot = (index + frames.length) % frames.length;
+  for (const [position, frame] of frames.entries()) {
+    frame.hidden = position !== screenshot;
+  }
+  const caption = frames[screenshot].querySelector("figcaption").textContent;
+  galleryStatus.textContent = `${screenshot + 1} of ${frames.length} · ${caption}`;
+}
+
+document.getElementById("screenshot-previous").addEventListener("click", () => showScreenshot(screenshot - 1));
+document.getElementById("screenshot-next").addEventListener("click", () => showScreenshot(screenshot + 1));
+gallery.classList.add("is-gallery");
+showScreenshot(0);
+document.querySelector(".gallery-controls").hidden = false;
+
 async function showRelease() {
   const response = await fetch("apps.json");
   if (!response.ok) return;

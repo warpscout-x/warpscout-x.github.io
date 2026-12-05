@@ -26,8 +26,7 @@ BASE = "https://warpscout-x.github.io/"
 BUNDLE = "io.github.warpscout-x.app"
 SOURCE = "io.github.warpscout-x.source"
 ICON = BASE + "assets/AppIcon.png"
-SCREENSHOT_SIZES = {"scan-settings": 372, "awg-settings": 371, "scan-results": 371}
-SCREENSHOTS = {BASE + f"assets/{name}.jpg": width for name, width in SCREENSHOT_SIZES.items()}
+SCREENSHOTS = [BASE + f"assets/{name}.jpg" for name in ("scan-settings", "awg-settings", "scan-results", "about")]
 VERSION = r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}"
 OS_VERSION = r"[1-9][0-9]{0,2}\.[0-9]{1,3}(?:\.[0-9]{1,3})?"
 BUILD = r"[1-9][0-9]{0,8}"
@@ -256,10 +255,10 @@ def make_catalog(versions, permissions):
             "category": "utilities",
             "iconURL": ICON,
             "screenshots": [
-                {"imageURL": url, "width": width, "height": 768}
-                for url, width in SCREENSHOTS.items()
+                {"imageURL": url, "width": 618, "height": 1280}
+                for url in SCREENSHOTS
             ],
-            "screenshotURLs": list(SCREENSHOTS),
+            "screenshotURLs": SCREENSHOTS,
             "appPermissions": permissions,
             "versions": versions,
         }],

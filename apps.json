@@ -20,24 +20,30 @@
       "screenshots": [
         {
           "imageURL": "https://warpscout-x.github.io/assets/scan-settings.jpg",
-          "width": 372,
-          "height": 768
+          "width": 618,
+          "height": 1280
         },
         {
           "imageURL": "https://warpscout-x.github.io/assets/awg-settings.jpg",
-          "width": 371,
-          "height": 768
+          "width": 618,
+          "height": 1280
         },
         {
           "imageURL": "https://warpscout-x.github.io/assets/scan-results.jpg",
-          "width": 371,
-          "height": 768
+          "width": 618,
+          "height": 1280
+        },
+        {
+          "imageURL": "https://warpscout-x.github.io/assets/about.jpg",
+          "width": 618,
+          "height": 1280
         }
       ],
       "screenshotURLs": [
         "https://warpscout-x.github.io/assets/scan-settings.jpg",
         "https://warpscout-x.github.io/assets/awg-settings.jpg",
-        "https://warpscout-x.github.io/assets/scan-results.jpg"
+        "https://warpscout-x.github.io/assets/scan-results.jpg",
+        "https://warpscout-x.github.io/assets/about.jpg"
       ],
       "appPermissions": {
         "entitlements": [],
