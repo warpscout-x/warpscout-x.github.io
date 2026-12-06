@@ -25,40 +25,26 @@ copy.addEventListener("click", async () => {
 
 const gallery = document.getElementById("screenshot-gallery");
 const frames = [...gallery.querySelectorAll("figure")];
-const platforms = [...document.querySelectorAll("[data-screenshot-platform]")];
 const galleryControls = document.querySelector(".gallery-controls");
 const galleryStatus = document.getElementById("screenshot-status");
-let activeFrames = [];
 let screenshot = 0;
 
 function showScreenshot(index) {
-  screenshot = (index + activeFrames.length) % activeFrames.length;
-  const active = activeFrames[screenshot];
+  screenshot = (index + frames.length) % frames.length;
+  const active = frames[screenshot];
   for (const frame of frames) {
     frame.hidden = frame !== active;
   }
   const caption = active.querySelector("figcaption").textContent;
-  galleryStatus.textContent = `${screenshot + 1} of ${activeFrames.length}`;
+  galleryStatus.textContent = `${screenshot + 1} of ${frames.length}`;
   galleryStatus.setAttribute("aria-label", `${galleryStatus.textContent} · ${caption}`);
 }
 
-function showPlatform(platform) {
-  activeFrames = frames.filter(frame => frame.dataset.platform === platform);
-  for (const button of platforms) {
-    button.setAttribute("aria-pressed", String(button.dataset.screenshotPlatform === platform));
-  }
-  galleryControls.hidden = activeFrames.length < 2;
-  showScreenshot(0);
-}
-
-for (const button of platforms) {
-  button.addEventListener("click", () => showPlatform(button.dataset.screenshotPlatform));
-}
 document.getElementById("screenshot-previous").addEventListener("click", () => showScreenshot(screenshot - 1));
 document.getElementById("screenshot-next").addEventListener("click", () => showScreenshot(screenshot + 1));
 gallery.classList.add("is-gallery");
-showPlatform("ios");
-document.querySelector(".screenshot-platforms").hidden = false;
+showScreenshot(0);
+galleryControls.hidden = frames.length < 2;
 
 async function showRelease() {
   const response = await fetch("apps.json");

@@ -19,25 +19,42 @@
       "iconURL": "https://warpscout-x.github.io/assets/AppIcon.png",
       "screenshots": [
         {
-          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-settings.jpg",
-          "width": 1206,
-          "height": 2488
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-scanner.jpg",
+          "width": 1177,
+          "height": 2560
         },
         {
-          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-results.jpg",
-          "width": 1206,
-          "height": 2490
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-scanning.jpg",
+          "width": 1177,
+          "height": 2560
+        },
+        {
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg",
+          "width": 1177,
+          "height": 2560
         }
       ],
       "screenshotURLs": [
-        "https://warpscout-x.github.io/assets/screenshots/ios-settings.jpg",
-        "https://warpscout-x.github.io/assets/screenshots/ios-results.jpg"
+        "https://warpscout-x.github.io/assets/screenshots/ios-scanner.jpg",
+        "https://warpscout-x.github.io/assets/screenshots/ios-scanning.jpg",
+        "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg"
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06T19:12:15Z",
+          "localizedDescription": "## Interface\n\n- Added separate Scanner and Results views, with bottom navigation on narrow screens and a side rail on wide windows.\n- Moved account actions, scan settings and result filters to their own screens. The scanner shows the current plan and provides quick access to partial results during a scan.\n- Updated light and dark themes, progress indicators and endpoint cards. Verified the existing workflows on iOS, Android, Linux and Windows.\n\n## Downloads\n\nUse the IPA for iOS ARM64, the signed APK for Android ARM64, or the portable archive for Linux or Windows x64. Extract the entire desktop archive before running the application. SHA-256 checksums are attached.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.1.0/WarpScout-X-2.1.0.ipa",
+          "size": 12978620,
+          "buildVersion": "9",
+          "buildNumber": "9",
+          "minOSVersion": "17.0",
+          "sha256": "1c0b504cfaea5143a757a03affcef2243df0ce43db892dd5b9c372c69d878d3b"
+        },
         {
           "version": "2.0.0",
           "date": "2026-12-06T10:37:29Z",

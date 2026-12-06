@@ -65,7 +65,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 }
 
 .button:hover, button:hover { border-color: var(--accent); }
-.button.selected, .screenshot-platforms button[aria-pressed="true"] { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+.button.selected { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
 .muted { color: var(--muted); font-size: .9375rem; }
 .manual { margin-top: 1.2rem; }
 label { display: block; margin-bottom: .35rem; font-weight: 600; }
@@ -82,7 +82,6 @@ input {
 }
 
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.screenshot-platforms { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
 .screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.5rem); margin-top: .85rem; }
 .screenshots.is-gallery { display: block; text-align: center; }
 .screenshots.is-gallery img { width: auto; max-width: 100%; max-height: min(68svh, 38rem); }
