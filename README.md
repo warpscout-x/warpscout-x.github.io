@@ -20,15 +20,15 @@ Use Python 3.10 or later. Run these commands from the repository root.
 ```sh
 python3 -m unittest discover -s tests -v
 python3 scripts/update-source.py --check
-python3 scripts/update-source.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open `http://127.0.0.1:8000/`. The page loads iOS release data from the catalog and platform assets
 from `downloads.json`, and the installation buttons always pass the canonical public URL.
 
-The update command uses the public Releases API and needs internet access.
-Check and test mode work offline.
+To refresh the local catalog from GitHub Releases, run
+`python3 scripts/update-source.py` with internet access and review changes to
+`apps.json` and `downloads.json`. The tests and `--check` work offline.
 
 `index.html`, `style.css`, `site.js`, and `assets/` are the site. `apps.json` is both the
 published feed and the verified release history. The updater and its offline fixtures
@@ -36,8 +36,9 @@ live in `scripts/` and `tests/`. The site gallery uses `assets/screenshots/`.
 
 ## Publishing a release
 
-1. Set the app's three-part marketing version and increment its positive integer build
-   number. Build and verify the packages using the application repository's instructions.
+1. Set the app's three-part version and increment its positive integer build
+   number in `pubspec.yaml`. Build and verify the packages using the application repository's instructions.
+   Wait for device validation before pushing the release commit and verify its CI checks.
 2. Confirm immutable releases are enabled in the application repository. Create a draft
    release tagged `vMAJOR.MINOR.PATCH` and write release notes. Upload exactly one IPA named
    `WarpScout-X-MAJOR.MINOR.PATCH.ipa`, plus `WarpScout-X-MAJOR.MINOR.PATCH-android-arm64.apk`,
