@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Install WarpScout-X, an open-source iOS utility for testing Cloudflare WARP endpoints and exporting AmneziaWG profiles.">
+  <meta name="description" content="WarpScout-X tests Cloudflare WARP endpoints and exports AmneziaWG profiles on iOS, Android, Linux and Windows.">
   <title>WarpScout-X</title>
   <link rel="icon" href="assets/AppIcon.png">
   <link rel="stylesheet" href="style.css">
@@ -16,19 +16,30 @@
       <img class="icon" src="assets/AppIcon.png" width="80" height="80" alt="">
       <div>
         <h1>WarpScout-X</h1>
-        <p>Test Cloudflare WARP endpoints on iOS, measure connection quality, and export AmneziaWG profiles.</p>
+        <p>Test Cloudflare WARP endpoints, measure connection quality and export AmneziaWG profiles.</p>
       </div>
     </header>
 
+    <section class="installation" aria-labelledby="downloads">
+      <h2 id="downloads">Download WarpScout-X</h2>
+      <div class="clients">
+        <a class="button" id="download" href="https://github.com/warpscout-x/warpscout-x/releases/latest">Latest stable release</a>
+        <a class="button" id="download-android" hidden>Android APK · ARM64</a>
+        <a class="button" id="download-linux" hidden>Linux TAR.GZ · x64</a>
+        <a class="button" id="download-windows" hidden>Windows ZIP · x64</a>
+      </div>
+      <p id="release-details" class="muted" aria-live="polite"></p>
+    </section>
+
     <section class="installation" aria-labelledby="installation">
-      <h2 id="installation">Install WarpScout-X</h2>
+      <h2 id="installation">Add the iOS source</h2>
       <p>Choose your installed client, confirm the source, then select WarpScout-X.</p>
       <div class="clients">
         <a class="button" id="altstore" href="altstore-classic://source?url=https%3A%2F%2Fwarpscout-x.github.io%2Fapps.json">Add to AltStore Classic</a>
         <a class="button" id="sidestore" href="sidestore://source?url=https%3A%2F%2Fwarpscout-x.github.io%2Fapps.json">Add to SideStore</a>
         <a class="button" id="livecontainer" href="livecontainer://source?url=https%3A%2F%2Fwarpscout-x.github.io%2Fapps.json">Add to LiveContainer</a>
       </div>
-      <p class="muted">On AltStore Classic 2.0–2.1, <a href="altstore://source?url=https%3A%2F%2Fwarpscout-x.github.io%2Fapps.json">use the older AltStore link</a>. LiveContainer launch and JIT-less compatibility still need device testing.</p>
+      <p class="muted">On AltStore Classic 2.0–2.1, <a href="altstore://source?url=https%3A%2F%2Fwarpscout-x.github.io%2Fapps.json">use the older AltStore link</a>.</p>
 
       <div class="manual">
         <label for="source">Source URL</label>
@@ -40,35 +51,63 @@
         <p id="copy-status" role="status" hidden></p>
       </div>
 
-      <div class="release">
-        <a id="download" href="https://github.com/warpscout-x/warpscout-x/releases/latest">Latest stable release</a>
-        <span id="release-details" class="muted" aria-live="polite"></span>
-      </div>
     </section>
 
     <section aria-labelledby="screenshots">
       <h2 id="screenshots">Screenshots</h2>
+      <div class="screenshot-platforms" role="group" aria-label="Screenshot platform" hidden>
+        <button type="button" data-screenshot-platform="ios" aria-pressed="false" aria-controls="screenshot-gallery">iOS</button>
+        <button type="button" data-screenshot-platform="android" aria-pressed="false" aria-controls="screenshot-gallery">Android</button>
+        <button type="button" data-screenshot-platform="linux" aria-pressed="false" aria-controls="screenshot-gallery">Linux</button>
+        <button type="button" data-screenshot-platform="windows" aria-pressed="false" aria-controls="screenshot-gallery">Windows</button>
+      </div>
       <div class="gallery-controls" hidden>
         <button id="screenshot-previous" type="button" aria-controls="screenshot-gallery">Previous</button>
         <span id="screenshot-status" role="status"></span>
         <button id="screenshot-next" type="button" aria-controls="screenshot-gallery">Next</button>
       </div>
       <div class="screenshots" id="screenshot-gallery">
-        <figure>
-          <img src="assets/scan-settings.jpg" width="618" height="1280" alt="Scan settings with automatic UDP port selection and the About button" loading="lazy">
-          <figcaption>Scan settings</figcaption>
+        <figure data-platform="ios">
+          <a href="assets/screenshots/ios-settings.jpg">
+            <img src="assets/screenshots/ios-settings.jpg" width="1206" height="2488" alt="WARP account and scan settings with automatic UDP port selection" loading="lazy">
+          </a>
+          <figcaption>iOS · Scan settings</figcaption>
         </figure>
-        <figure>
-          <img src="assets/awg-settings.jpg" width="618" height="1280" alt="AmneziaWG packet count, size and first-packet settings" loading="lazy">
-          <figcaption>AmneziaWG settings</figcaption>
+        <figure data-platform="ios">
+          <a href="assets/screenshots/ios-results.jpg">
+            <img src="assets/screenshots/ios-results.jpg" width="1206" height="2490" alt="Completed scan with endpoint filters, metrics and a profile export button" loading="lazy">
+          </a>
+          <figcaption>iOS · Scan results</figcaption>
         </figure>
-        <figure>
-          <img src="assets/scan-results.jpg" width="618" height="1280" alt="Completed scan with endpoint filters, tunnel metrics, and profile sharing" loading="lazy">
-          <figcaption>Scan results</figcaption>
+        <figure data-platform="android">
+          <a href="assets/screenshots/android-amneziawg.jpg">
+            <img src="assets/screenshots/android-amneziawg.jpg" width="1206" height="2520" alt="Editor for junk packets and the first packet" loading="lazy">
+          </a>
+          <figcaption>Android · AmneziaWG settings</figcaption>
         </figure>
-        <figure>
-          <img src="assets/about.jpg" width="618" height="1280" alt="About screen with app description, version, build, and website link" loading="lazy">
-          <figcaption>About WarpScout-X</figcaption>
+        <figure data-platform="android">
+          <a href="assets/screenshots/android-port-discovery.jpg">
+            <img src="assets/screenshots/android-port-discovery.jpg" width="1206" height="2520" alt="Scan progress during automatic UDP port discovery" loading="lazy">
+          </a>
+          <figcaption>Android · Automatic UDP port discovery</figcaption>
+        </figure>
+        <figure data-platform="android">
+          <a href="assets/screenshots/android-results.jpg">
+            <img src="assets/screenshots/android-results.jpg" width="1206" height="2513" alt="Working endpoints with throughput, RTT, packet loss and export controls" loading="lazy">
+          </a>
+          <figcaption>Android · Results sorted by download speed</figcaption>
+        </figure>
+        <figure data-platform="linux">
+          <a href="assets/screenshots/linux-about.jpg">
+            <img src="assets/screenshots/linux-about.jpg" width="915" height="795" alt="App description and version over the two-column scan interface" loading="lazy">
+          </a>
+          <figcaption>Linux · About WarpScout-X</figcaption>
+        </figure>
+        <figure data-platform="windows">
+          <a href="assets/screenshots/windows-results.jpg">
+            <img src="assets/screenshots/windows-results.jpg" width="1117" height="1168" alt="Scan settings alongside result filters and a working endpoint" loading="lazy">
+          </a>
+          <figcaption>Windows · Scan results</figcaption>
         </figure>
       </div>
     </section>

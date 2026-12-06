@@ -3,7 +3,8 @@
 This repository publishes the [WarpScout-X website](https://warpscout-x.github.io/) and
 its [AltSource](https://warpscout-x.github.io/apps.json). The
 [application repository](https://github.com/warpscout-x/warpscout-x) owns the source code and
-builds the IPA published on GitHub Releases. Sideloading clients sign the IPA for installation.
+builds the iOS, Android, Linux and Windows packages published on GitHub Releases.
+Sideloading clients sign the IPA for installation.
 
 | Resource | Location |
 | --- | --- |
@@ -23,28 +24,34 @@ python3 scripts/update-source.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. The page loads release data from the local catalog and
-the installation buttons always pass the canonical public URL. The update command uses
-the public Releases API and needs internet access. Check and test mode work offline.
+Open `http://127.0.0.1:8000/`. The page loads iOS release data from the catalog and platform assets
+from `downloads.json`, and the installation buttons always pass the canonical public URL.
+
+The update command uses the public Releases API and needs internet access.
+Check and test mode work offline.
 
 `index.html`, `style.css`, `site.js`, and `assets/` are the site. `apps.json` is both the
 published feed and the verified release history. The updater and its offline fixtures
-live in `scripts/` and `tests/`. The app icon and screenshots are copied from the MIT-licensed
-[application repository at v1.0.0](https://github.com/warpscout-x/warpscout-x/tree/v1.0.0/assets).
-The [release notices](https://github.com/warpscout-x/warpscout-x/releases/tag/v1.0.0) cover
-the components distributed in the IPA.
+live in `scripts/` and `tests/`. The site gallery uses `assets/screenshots/`.
 
 ## Publishing a release
 
 1. Set the app's three-part marketing version and increment its positive integer build
-   number. Build and verify the device IPA using the application repository's instructions.
+   number. Build and verify the packages using the application repository's instructions.
 2. Confirm immutable releases are enabled in the application repository. Create a draft
-   release tagged `vMAJOR.MINOR.PATCH`, write release notes, and upload exactly one IPA named
-   `WarpScout-X-MAJOR.MINOR.PATCH.ipa`. Attach the release's third-party notices separately.
+   release tagged `vMAJOR.MINOR.PATCH` and write release notes. Upload exactly one IPA named
+   `WarpScout-X-MAJOR.MINOR.PATCH.ipa`, plus `WarpScout-X-MAJOR.MINOR.PATCH-android-arm64.apk`,
+   `WarpScout-X-MAJOR.MINOR.PATCH-linux-x64.tar.gz` and
+   `WarpScout-X-MAJOR.MINOR.PATCH-windows-x64.zip`.
+   Attach the checksums and any required third-party notices separately.
 3. Publish the release as stable. The hourly workflow discovers it within its normal schedule.
    Use **Actions → Update and publish source → Run workflow** on `main` to publish sooner.
-4. Check the workflow result and the new entry in the public catalog. Confirm that its IPA is
-   reachable and that the expected version appears when a client refreshes the source.
+4. Check the workflow result, all four download links and the new entry in the public iOS
+   catalog. Confirm that the expected version appears when a client refreshes the source.
+
+`downloads.json` is generated from the same immutable release as the latest catalog entry.
+The updater checks names, publication status, URLs, sizes and GitHub digests for the three
+platform assets. The iOS feed uses the existing IPA verification.
 
 The updater verifies the IPA size and SHA-256, GitHub's digest when provided, bundle
 identifier, Mach-O platform, version, build, minimum iOS version, and declared permissions.
@@ -97,7 +104,8 @@ validated history without re-downloading the IPA.
 | SideStore | The official `sidestore://source` route opens source addition. The feed includes the version list, iOS limits, declared permissions, and hash used by its decoder. |
 | LiveContainer | The singular `livecontainer://source` route opens its Sources tab and attempts to add the catalog. In 3.8.0, its decoder reads `screenshotURLs` and `buildNumber` and uses the first version for the download action. It does not apply the feed's `minOSVersion`, `sha256`, or permission checks in that view. In the combined package, use the LiveContainer link for the container's Sources tab and the SideStore link for the SideStore client. |
 
-The feed includes current screenshot objects and the URL list used by LiveContainer.
+The feed includes only iOS screenshots, with image dimensions for AltStore and
+SideStore and the URL list used by LiveContainer.
 It keeps the source identifier for readers that use that field. Recent AltStore and
 SideStore derive their internal identity from the source URL. Keep both values stable.
 All target versions read the `versions` array, so app-level legacy version fields are
@@ -113,38 +121,3 @@ References: [AltStore source format](https://faq.altstore.io/developers/make-a-s
 [LiveContainer Sources](https://www.livecontainer.site/docs/guides/sources/),
 [LiveContainer 3.8.0 source](https://github.com/LiveContainer/LiveContainer/tree/3.8.0),
 and [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
-
-### IPA and device checks
-
-The [v1.0.0 IPA](https://github.com/warpscout-x/warpscout-x/releases/tag/v1.0.0)
-is 9,967,988 bytes and has SHA-256
-`549b33f2a65a6eb74f97274c1a7a530286f297bfabefc6de2ce315092f0f0c06`.
-The archived app is an iOS ARM64 executable named `WarpScout`, build `1`, with an iOS 17.0
-deployment target. Its ad-hoc signature declares empty entitlements. The app has no privacy
-usage descriptions, embedded frameworks, app extensions, or embedded provisioning profile.
-Client re-signing can add signing entitlements specific to the installation.
-
-WarpScout-X stores its WARP account and key in a device-only, non-synchronizing Keychain
-item. Keep the same signing identity and installed app when testing in-place updates.
-LiveContainer runs guest apps in its host environment and allocates Keychain access groups
-to data containers. Test with the same container and verify Keychain access after each
-update. Treat the LiveContainer host as trusted when using real account data. The app
-ships no App Groups entitlement. The guest sandbox and Keychain behavior are controlled
-by the host. LiveContainer's JIT-less mode signs guest executables. The app links the
-Go runtime statically, and its behavior under LiveContainer's in-process loading remains
-a device test. See [LiveContainer architecture](https://github.com/LiveContainer/LiveContainer/tree/3.8.0#how-does-it-work).
-
-Run these checks on an iPhone and record iOS and client versions with the results:
-
-- Open each HTTPS installation link in Safari, approve the client prompt, and add the source.
-- In AltStore Classic, SideStore, and LiveContainer, confirm the app name, icon, screenshots,
-  version, and build where displayed. Verify manual Source URL entry as well.
-- Install and launch the app through each client. In LiveContainer, test both the standalone
-  and combined packages where available. Confirm JIT-less launch, account persistence after
-  relaunch, and a small scan and profile export with a disposable test account.
-- When a second real release is available, refresh each source and update in place. Check
-  that app settings and Keychain access survive. In LiveContainer, reuse the existing guest
-  app and data container. Document the install or replacement path the client actually offers.
-
-The catalog and deep links were checked against client documentation and source code.
-The checklist above tracks device installation, launch, and update separately.

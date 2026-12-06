@@ -46,7 +46,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
   border-radius: 1rem;
 }
 
-.clients, .source-row, .release, footer nav { display: flex; flex-wrap: wrap; gap: .65rem; }
+.clients, .source-row, footer nav { display: flex; flex-wrap: wrap; gap: .65rem; }
 .clients { margin-top: 1rem; }
 .button, button {
   display: inline-flex;
@@ -65,7 +65,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 }
 
 .button:hover, button:hover { border-color: var(--accent); }
-.button.selected { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
+.button.selected, .screenshot-platforms button[aria-pressed="true"] { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
 .muted { color: var(--muted); font-size: .9375rem; }
 .manual { margin-top: 1.2rem; }
 label { display: block; margin-bottom: .35rem; font-weight: 600; }
@@ -81,14 +81,15 @@ input {
   font: inherit;
 }
 
-.release { align-items: center; margin-top: 1rem; }
-.release a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: clamp(.65rem, 3vw, 1.5rem); margin-top: .85rem; }
-.screenshots.is-gallery { display: block; width: min(100%, 16rem); margin-inline: auto; }
-.screenshots.is-gallery figcaption { display: none; }
-.gallery-controls { display: grid; grid-template-columns: auto minmax(0, 13.5rem) auto; align-items: center; justify-content: center; gap: .5rem; margin-top: .85rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.screenshot-platforms { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.screenshots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 3vw, 1.5rem); margin-top: .85rem; }
+.screenshots.is-gallery { display: block; text-align: center; }
+.screenshots.is-gallery img { width: auto; max-width: 100%; max-height: min(68svh, 38rem); }
+.gallery-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: .85rem; }
 #screenshot-status { text-align: center; }
 figure { margin: 0; }
+figure a { display: inline-flex; max-width: 100%; vertical-align: top; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .9rem; }
 figcaption { margin-top: .35rem; color: var(--muted); }
 footer { margin-top: 2rem; border-top: 1px solid var(--border); }
@@ -96,4 +97,5 @@ footer nav { gap: .5rem 1rem; }
 
 @media (max-width: 36rem) {
   .clients { flex-direction: column; }
+  .screenshots { grid-template-columns: minmax(0, 1fr); }
 }

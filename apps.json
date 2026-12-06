@@ -19,37 +19,36 @@
       "iconURL": "https://warpscout-x.github.io/assets/AppIcon.png",
       "screenshots": [
         {
-          "imageURL": "https://warpscout-x.github.io/assets/scan-settings.jpg",
-          "width": 618,
-          "height": 1280
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-settings.jpg",
+          "width": 1206,
+          "height": 2488
         },
         {
-          "imageURL": "https://warpscout-x.github.io/assets/awg-settings.jpg",
-          "width": 618,
-          "height": 1280
-        },
-        {
-          "imageURL": "https://warpscout-x.github.io/assets/scan-results.jpg",
-          "width": 618,
-          "height": 1280
-        },
-        {
-          "imageURL": "https://warpscout-x.github.io/assets/about.jpg",
-          "width": 618,
-          "height": 1280
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-results.jpg",
+          "width": 1206,
+          "height": 2490
         }
       ],
       "screenshotURLs": [
-        "https://warpscout-x.github.io/assets/scan-settings.jpg",
-        "https://warpscout-x.github.io/assets/awg-settings.jpg",
-        "https://warpscout-x.github.io/assets/scan-results.jpg",
-        "https://warpscout-x.github.io/assets/about.jpg"
+        "https://warpscout-x.github.io/assets/screenshots/ios-settings.jpg",
+        "https://warpscout-x.github.io/assets/screenshots/ios-results.jpg"
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-06T10:37:29Z",
+          "localizedDescription": "WarpScout-X 2.0.0 introduces a shared Flutter interface on iOS, Android, Linux and Windows. The app uses the Go core to test Cloudflare WARP endpoints and export AmneziaWG profiles.\n\n- Automatic UDP port discovery and manual AmneziaWG settings.\n- Endpoint filters, tunnel latency and loss measurements, and optional download speed tests.\n- WARP account import and export, plus individual endpoint profiles.\n\nDownload the ARM64 IPA for iOS 17 or later or the signed ARM64 APK for Android 7 or later. On Linux and Windows x64, extract the complete archive and launch the executable. Verify downloads against `SHA256SUMS`.\n\n[Installation and downloads](https://warpscout-x.github.io/)",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.0.0/WarpScout-X-2.0.0.ipa",
+          "size": 12931613,
+          "buildVersion": "8",
+          "buildNumber": "8",
+          "minOSVersion": "17.0",
+          "sha256": "1a818398df3f60663e10259f8e19403dc282a98064cde7c0b45ba054b9291655"
+        },
         {
           "version": "1.2.1",
           "date": "2026-12-05T19:13:56Z",

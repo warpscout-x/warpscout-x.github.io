@@ -26,13 +26,18 @@ BASE = "https://warpscout-x.github.io/"
 BUNDLE = "io.github.warpscout-x.app"
 SOURCE = "io.github.warpscout-x.source"
 ICON = BASE + "assets/AppIcon.png"
-SCREENSHOTS = [BASE + f"assets/{name}.jpg" for name in ("scan-settings", "awg-settings", "scan-results", "about")]
+SCREENSHOTS = [
+    {"imageURL": BASE + "assets/screenshots/ios-settings.jpg", "width": 1206, "height": 2488},
+    {"imageURL": BASE + "assets/screenshots/ios-results.jpg", "width": 1206, "height": 2490},
+]
 VERSION = r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}"
 OS_VERSION = r"[1-9][0-9]{0,2}\.[0-9]{1,3}(?:\.[0-9]{1,3})?"
 BUILD = r"[1-9][0-9]{0,8}"
 SHA256 = r"[0-9a-f]{64}"
 DATE = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z"
 MAX_IPA = 256 * 1024 * 1024
+PLATFORM_SUFFIXES = {"android": "-android-arm64.apk", "linux": "-linux-x64.tar.gz",
+                     "windows": "-windows-x64.zip"}
 MAX_PLIST = 1024 * 1024
 TIMEOUT = 30
 
@@ -56,6 +61,44 @@ def version_key(version):
 
 def ipa_url(version):
     return f"https://github.com/{REPO}/releases/download/v{version}/WarpScout-X-{version}.ipa"
+
+
+def make_downloads(version, release):
+    number = version["version"]
+    assets = {}
+    if version_key(number)[0] >= 2:
+        require(release is not None, f"v{number}: missing release for platform downloads")
+        for platform, suffix in PLATFORM_SUFFIXES.items():
+            filename = f"WarpScout-X-{number}{suffix}"
+            url = ipa_url(number).removesuffix(".ipa") + suffix
+            matches_name = [asset for asset in release["assets"] if asset.get("name") == filename]
+            require(len(matches_name) == 1, f"v{number}: expected one {platform} asset")
+            asset = matches_name[0]
+            require(asset.get("state") == "uploaded" and asset.get("browser_download_url") == url,
+                    f"v{number}: unexpected {platform} asset state or URL")
+            digest = asset.get("digest")
+            require(matches("sha256:" + SHA256, digest), f"v{number}: missing {platform} SHA-256")
+            assets[platform] = {"url": url, "size": asset.get("size"),
+                                "sha256": digest.removeprefix("sha256:")}
+    document = {"version": number, "assets": assets}
+    validate_downloads(document, version)
+    return document
+
+
+def validate_downloads(document, version):
+    number = version["version"]
+    require(isinstance(document, dict) and document.get("version") == number,
+            "The platform downloads and iOS catalog versions differ")
+    assets = document.get("assets")
+    expected = PLATFORM_SUFFIXES.keys() if version_key(number)[0] >= 2 else set()
+    require(isinstance(assets, dict) and assets.keys() == expected,
+            "Unexpected platform download list")
+    for platform, asset in assets.items():
+        require(isinstance(asset, dict), f"Invalid {platform} asset")
+        url = ipa_url(number).removesuffix(".ipa") + PLATFORM_SUFFIXES[platform]
+        size = asset.get("size")
+        require(asset.get("url") == url and type(size) is int and size > 0
+                and matches(SHA256, asset.get("sha256")), f"Invalid {platform} download metadata")
 
 
 def check_date(value):
@@ -254,11 +297,8 @@ def make_catalog(versions, permissions):
             ),
             "category": "utilities",
             "iconURL": ICON,
-            "screenshots": [
-                {"imageURL": url, "width": 618, "height": 1280}
-                for url in SCREENSHOTS
-            ],
-            "screenshotURLs": SCREENSHOTS,
+            "screenshots": SCREENSHOTS,
+            "screenshotURLs": [image["imageURL"] for image in SCREENSHOTS],
             "appPermissions": permissions,
             "versions": versions,
         }],
@@ -307,16 +347,21 @@ def read_catalog(path):
     return catalog, versions, permissions
 
 
-def update(path):
+def update(path, downloads_path=None):
     _, versions, permissions = read_catalog(path) if path.exists() else (None, [], None)
     history = {version["version"]: version for version in versions}
     seen = set()
+    newest_release = None
+    newest_version = None
     for release in releases():
         metadata = release_metadata(release)
         if metadata is None:
             continue
         entry, api_digest = metadata
         number = entry["version"]
+        if newest_version is None or version_key(number) > newest_version:
+            newest_version = version_key(number)
+            newest_release = release
         require(number not in seen, f"v{number}: duplicate release")
         seen.add(number)
         old = history.get(number)
@@ -344,22 +389,37 @@ def update(path):
         print(f"Warning: v{number} is absent from the Releases API. Keeping its historical entry.", file=sys.stderr)
     versions = sorted(history.values(), key=lambda entry: version_key(entry["version"]), reverse=True)
     validate_versions(versions)
+    if downloads_path is not None:
+        if newest_version == version_key(versions[0]["version"]):
+            downloads = make_downloads(versions[0], newest_release)
+        else:
+            downloads = json.loads(downloads_path.read_text(encoding="utf-8"))
+            validate_downloads(downloads, versions[0])
+        write_json(downloads_path, downloads)
+
     catalog = make_catalog(versions, permissions)
-    content = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode()
-    if path.exists() and path.read_bytes() == content:
+    if write_json(path, catalog, read_catalog):
+        print(f"Catalog updated with {len(versions)} version(s)")
+    else:
         print("Catalog is unchanged")
-        return
+
+
+def write_json(path, document, validate=None):
+    content = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode()
+    if path.exists() and path.read_bytes() == content:
+        return False
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as target:
         temp_path = Path(target.name)
         try:
             target.write(content)
             target.close()
             temp_path.chmod(0o644)
-            read_catalog(temp_path)
+            if validate is not None:
+                validate(temp_path)
             os.replace(temp_path, path)
         finally:
             temp_path.unlink(missing_ok=True)
-    print(f"Catalog updated with {len(versions)} version(s)")
+    return True
 
 
 def main():
@@ -367,15 +427,17 @@ def main():
     parser.add_argument("--check", action="store_true", help="Validate the committed catalog without network access")
     args = parser.parse_args()
     path = ROOT / "apps.json"
+    downloads_path = ROOT / "downloads.json"
     try:
         if args.check:
             catalog, versions, permissions = read_catalog(path)
             require(catalog == make_catalog(versions, permissions), "Unexpected catalog structure or metadata")
-            for url in [ICON, *SCREENSHOTS]:
+            validate_downloads(json.loads(downloads_path.read_text(encoding="utf-8")), versions[0])
+            for url in [ICON, *(image["imageURL"] for image in SCREENSHOTS)]:
                 require((ROOT / url.removeprefix(BASE)).is_file(), "Missing catalog image")
             print("Catalog and image paths validated")
         else:
-            update(path)
+            update(path, downloads_path)
     except HTTPError as error:
         print(f"Update failed: GitHub HTTP {error.code}. Check GitHub status and API rate limits.", file=sys.stderr)
         error.close()

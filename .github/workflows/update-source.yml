@@ -40,10 +40,10 @@ jobs:
           python3 scripts/update-source.py --check
       - name: Persist verified version history
         run: |
-          if ! git diff --quiet -- apps.json; then
+          if ! git diff --quiet -- apps.json downloads.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- apps.json
+            git add -- apps.json downloads.json
             git commit -m 'Update the WarpScout-X release catalog'
             git push origin HEAD:refs/heads/main
           fi
@@ -53,7 +53,7 @@ jobs:
           FORCE_DEPLOY: ${{ inputs.force_deploy }}
         run: |
           mkdir -p _site
-          cp -r .nojekyll index.html style.css site.js apps.json assets _site/
+          cp -r .nojekyll index.html style.css site.js apps.json downloads.json assets _site/
           (
             cd _site
             find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1

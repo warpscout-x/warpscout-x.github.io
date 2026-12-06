@@ -67,6 +67,22 @@ def release(content, version="1.0.0", **flags):
 
 
 class UpdateSourceTests(unittest.TestCase):
+    def test_platform_downloads_follow_one_stable_release(self):
+        version = {"version": "2.0.0"}
+        assets = []
+        for suffix in source.PLATFORM_SUFFIXES.values():
+            url = source.ipa_url("2.0.0").removesuffix(".ipa") + suffix
+            assets.append({"name": url.rsplit("/", 1)[1], "browser_download_url": url,
+                           "state": "uploaded", "size": 123, "digest": "sha256:" + "a" * 64})
+        downloads = source.make_downloads(version, {"assets": assets})
+        self.assertEqual(downloads["assets"].keys(), source.PLATFORM_SUFFIXES.keys())
+        self.assertEqual(downloads["version"], "2.0.0")
+        incomplete = assets[:-1]
+        with self.assertRaises(source.CatalogError):
+            source.make_downloads(version, {"assets": incomplete})
+        with self.assertRaises(source.CatalogError):
+            source.validate_downloads(downloads, {"version": "2.0.1"})
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

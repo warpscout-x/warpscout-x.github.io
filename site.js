@@ -25,23 +25,40 @@ copy.addEventListener("click", async () => {
 
 const gallery = document.getElementById("screenshot-gallery");
 const frames = [...gallery.querySelectorAll("figure")];
+const platforms = [...document.querySelectorAll("[data-screenshot-platform]")];
+const galleryControls = document.querySelector(".gallery-controls");
 const galleryStatus = document.getElementById("screenshot-status");
+let activeFrames = [];
 let screenshot = 0;
 
 function showScreenshot(index) {
-  screenshot = (index + frames.length) % frames.length;
-  for (const [position, frame] of frames.entries()) {
-    frame.hidden = position !== screenshot;
+  screenshot = (index + activeFrames.length) % activeFrames.length;
+  const active = activeFrames[screenshot];
+  for (const frame of frames) {
+    frame.hidden = frame !== active;
   }
-  const caption = frames[screenshot].querySelector("figcaption").textContent;
-  galleryStatus.textContent = `${screenshot + 1} of ${frames.length} · ${caption}`;
+  const caption = active.querySelector("figcaption").textContent;
+  galleryStatus.textContent = `${screenshot + 1} of ${activeFrames.length}`;
+  galleryStatus.setAttribute("aria-label", `${galleryStatus.textContent} · ${caption}`);
 }
 
+function showPlatform(platform) {
+  activeFrames = frames.filter(frame => frame.dataset.platform === platform);
+  for (const button of platforms) {
+    button.setAttribute("aria-pressed", String(button.dataset.screenshotPlatform === platform));
+  }
+  galleryControls.hidden = activeFrames.length < 2;
+  showScreenshot(0);
+}
+
+for (const button of platforms) {
+  button.addEventListener("click", () => showPlatform(button.dataset.screenshotPlatform));
+}
 document.getElementById("screenshot-previous").addEventListener("click", () => showScreenshot(screenshot - 1));
 document.getElementById("screenshot-next").addEventListener("click", () => showScreenshot(screenshot + 1));
 gallery.classList.add("is-gallery");
-showScreenshot(0);
-document.querySelector(".gallery-controls").hidden = false;
+showPlatform("ios");
+document.querySelector(".screenshot-platforms").hidden = false;
 
 async function showRelease() {
   const response = await fetch("apps.json");
@@ -53,10 +70,24 @@ async function showRelease() {
 
   const download = document.getElementById("download");
   download.href = release.downloadURL;
-  download.textContent = "Download IPA";
-  const size = new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(release.size / 1e6);
+  download.textContent = "iOS IPA · ARM64";
   document.getElementById("release-details").textContent =
-    `v${release.version} · iOS ${release.minOSVersion}+ · ${size} MB`;
+    `v${release.version} · iOS ${release.minOSVersion}+`;
+  const downloads = await fetch("downloads.json");
+  if (!downloads.ok) return;
+  const manifest = await downloads.json();
+  if (manifest.version !== release.version) return;
+  for (const [platform, suffix] of Object.entries({
+    android: "-android-arm64.apk",
+    linux: "-linux-x64.tar.gz",
+    windows: "-windows-x64.zip",
+  })) {
+    const url = release.downloadURL.replace(/\.ipa$/, suffix);
+    if (manifest.assets?.[platform]?.url !== url) continue;
+    const link = document.getElementById(`download-${platform}`);
+    link.href = url;
+    link.hidden = false;
+  }
 }
 
 showRelease().catch(() => {
