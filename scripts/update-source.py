@@ -30,6 +30,7 @@ SCREENSHOTS = [
     {"imageURL": BASE + "assets/screenshots/ios-scanner.jpg", "width": 1177, "height": 2560},
     {"imageURL": BASE + "assets/screenshots/ios-scanning.jpg", "width": 1177, "height": 2560},
     {"imageURL": BASE + "assets/screenshots/ios-results-2.1.jpg", "width": 1177, "height": 2560},
+    {"imageURL": BASE + "assets/screenshots/ios-settings-2.2.jpg", "width": 588, "height": 1280},
 ]
 VERSION = r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}"
 OS_VERSION = r"[1-9][0-9]{0,2}\.[0-9]{1,3}(?:\.[0-9]{1,3})?"

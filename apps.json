@@ -32,18 +32,35 @@
           "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg",
           "width": 1177,
           "height": 2560
+        },
+        {
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-settings-2.2.jpg",
+          "width": 588,
+          "height": 1280
         }
       ],
       "screenshotURLs": [
         "https://warpscout-x.github.io/assets/screenshots/ios-scanner.jpg",
         "https://warpscout-x.github.io/assets/screenshots/ios-scanning.jpg",
-        "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg"
+        "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg",
+        "https://warpscout-x.github.io/assets/screenshots/ios-settings-2.2.jpg"
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07T17:50:10Z",
+          "localizedDescription": "## Scan settings\n\n- Scan settings, AmneziaWG parameters, result filters, and sort order are restored when the app restarts.\n- Open **Scan settings → Manage settings** to import or export settings as JSON or restore the defaults.\n- Settings are stored separately from the WARP account. Resetting settings preserves the account.\n\n## Downloads\n\nUse the IPA for iOS ARM64, the signed APK for Android ARM64, or the portable archive for Linux or Windows x64. Extract the entire desktop archive before running the application. SHA-256 checksums are attached.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.2.0/WarpScout-X-2.2.0.ipa",
+          "size": 13008371,
+          "buildVersion": "10",
+          "buildNumber": "10",
+          "minOSVersion": "17.0",
+          "sha256": "50dd0418c7d33c16bcca87bde07621fc6906166db905a0bee0e97c970bcdd416"
+        },
         {
           "version": "2.1.0",
           "date": "2026-12-06T19:12:15Z",
