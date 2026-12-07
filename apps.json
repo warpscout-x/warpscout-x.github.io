@@ -19,9 +19,9 @@
       "iconURL": "https://warpscout-x.github.io/assets/AppIcon.png",
       "screenshots": [
         {
-          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-scanner.jpg",
-          "width": 1177,
-          "height": 2560
+          "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-language-2.3.jpg",
+          "width": 588,
+          "height": 1280
         },
         {
           "imageURL": "https://warpscout-x.github.io/assets/screenshots/ios-scanning.jpg",
@@ -40,7 +40,7 @@
         }
       ],
       "screenshotURLs": [
-        "https://warpscout-x.github.io/assets/screenshots/ios-scanner.jpg",
+        "https://warpscout-x.github.io/assets/screenshots/ios-language-2.3.jpg",
         "https://warpscout-x.github.io/assets/screenshots/ios-scanning.jpg",
         "https://warpscout-x.github.io/assets/screenshots/ios-results-2.1.jpg",
         "https://warpscout-x.github.io/assets/screenshots/ios-settings-2.2.jpg"
@@ -50,6 +50,17 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07T18:23:50Z",
+          "localizedDescription": "## Language\n\n- The interface, scan results, and diagnostic messages are available in English and Russian. Number formatting and measurement units follow the selected language.\n- The toolbar menu lets you follow the system language or select English or Russian. The app remembers your choice.\n- Switching languages preserves the current scan, results, and in-progress settings edits.\n\n## Downloads\n\nUse the IPA for iOS ARM64, the signed APK for Android ARM64, or the portable archive for Linux or Windows x64. Extract the entire desktop archive before running the application. SHA-256 checksums are attached.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.3.0/WarpScout-X-2.3.0.ipa",
+          "size": 13226349,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "minOSVersion": "17.0",
+          "sha256": "7d79e2768caaffaf88c3f3d5b3b9c3c3743c6afde90f36e258279155cb974c53"
+        },
         {
           "version": "2.2.0",
           "date": "2026-12-07T17:50:10Z",
