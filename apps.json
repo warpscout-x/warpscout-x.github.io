@@ -51,6 +51,17 @@
       },
       "versions": [
         {
+          "version": "2.4.0",
+          "date": "2026-12-12T12:19:43Z",
+          "localizedDescription": "- Results now show the DME (Moscow) visibility switch and sorting controls directly above the list. Change either setting without rescanning.\n- The previous node and exit-region lists have been removed. Existing settings keep the sort order and DME visibility. Node and region labels describe the last check and can change on reconnect.\n- Optional speed tests always skip DME. If you previously used custom filters, more endpoints may now be tested.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.4.0/WarpScout-X-2.4.0.ipa",
+          "size": 13206923,
+          "buildVersion": "14",
+          "buildNumber": "14",
+          "minOSVersion": "17.0",
+          "sha256": "ab5087b6fe94d32998d40a31c2c019e001970e74b2ffc2a8fb2f0df15f205d77"
+        },
+        {
           "version": "2.3.2",
           "date": "2026-12-12T10:58:57Z",
           "localizedDescription": "- Canceling a scan now leaves interrupted IPs out of the completed count and shows how many are unfinished. Completed results remain available.\n- Scan progress and results show IP:port attempts separately from completed addresses, preliminary port discovery, and speed checks.\n- The scanner samples without replacement across supported subnets. The limit remains 24 addresses.",
