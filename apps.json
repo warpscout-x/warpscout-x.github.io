@@ -51,6 +51,17 @@
       },
       "versions": [
         {
+          "version": "2.6.0",
+          "date": "2026-12-12T12:55:49Z",
+          "localizedDescription": "- Check a list of up to 24 distinct WARP IPv4:port pairs. The app validates all lines first and uses the supplied ports without Auto discovery.\n- Recheck one endpoint or a selection with previous or current settings. Completed checks replace the corresponding rows. Canceling keeps unfinished rows intact.\n- Review node and exit-region changes independently. Rechecks clear earlier speed readings and remove the previous profile if validation fails.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.6.0/WarpScout-X-2.6.0.ipa",
+          "size": 13414126,
+          "buildVersion": "16",
+          "buildNumber": "16",
+          "minOSVersion": "17.0",
+          "sha256": "630cdc3338d4b9a312cf0f6fdbd88d29f686a2091ac33aceff72bf5a2da0c720"
+        },
+        {
           "version": "2.5.0",
           "date": "2026-12-12T12:38:49Z",
           "localizedDescription": "- Results now use compact cards on phones and aligned metrics in wide windows. Expand an endpoint to see the local check time, probe duration and reported exit region.\n- The summary distinguishes visible working endpoints from all passed checks. Failures and dropped tunnels are grouped separately.\n- Quality sorting compares loss, then RTT at the displayed precision, then numeric IP address and port. Expanded rows follow their endpoints as speed measurements arrive.",
