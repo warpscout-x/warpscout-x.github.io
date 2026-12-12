@@ -51,6 +51,17 @@
       },
       "versions": [
         {
+          "version": "2.3.1",
+          "date": "2026-12-12T10:24:19Z",
+          "localizedDescription": "- Results filters now explain why DME (Moscow) is hidden by default. You can still remove it from the exclusion list.\n- Endpoint cards distinguish a skipped speed test from a failed download, including when a new tunnel connects to DME before the transfer starts.\n- The speed check counter includes processed checks even when no throughput value is available.\n\nThe default filters, tunnel checks, and profile export behavior are unchanged.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.3.1/WarpScout-X-2.3.1.ipa",
+          "size": 13229001,
+          "buildVersion": "12",
+          "buildNumber": "12",
+          "minOSVersion": "17.0",
+          "sha256": "e4befd6c95a1924cbe6b1169c53ee25625b924fa587d8a7461d498ddf81d1bc1"
+        },
+        {
           "version": "2.3.0",
           "date": "2026-12-07T18:23:50Z",
           "localizedDescription": "## Language\n\n- The interface, scan results, and diagnostic messages are available in English and Russian. Number formatting and measurement units follow the selected language.\n- The toolbar menu lets you follow the system language or select English or Russian. The app remembers your choice.\n- Switching languages preserves the current scan, results, and in-progress settings edits.\n\n## Downloads\n\nUse the IPA for iOS ARM64, the signed APK for Android ARM64, or the portable archive for Linux or Windows x64. Extract the entire desktop archive before running the application. SHA-256 checksums are attached.",
