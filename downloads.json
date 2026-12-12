@@ -1,20 +1,20 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "assets": {
     "android": {
-      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.4.0/WarpScout-X-2.4.0-android-arm64.apk",
-      "size": 28358362,
-      "sha256": "def08d89d5906c9686a5fb28e37cba43a1b9ad15c28bcbc306ff675a5add0efd"
+      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.5.0/WarpScout-X-2.5.0-android-arm64.apk",
+      "size": 28557046,
+      "sha256": "32e292985b0ee3e5a53b5023ffacede7872ecfa2fa3506f98b61ff30ca5c4d0f"
     },
     "linux": {
-      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.4.0/WarpScout-X-2.4.0-linux-x64.tar.gz",
-      "size": 14078616,
-      "sha256": "f441a7c8896dc60553122d209d57a4d09ae3e5316660426067741d1daee712b6"
+      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.5.0/WarpScout-X-2.5.0-linux-x64.tar.gz",
+      "size": 14210851,
+      "sha256": "a04e6d41212a1580cd5a3d2152f701105134725ef8354f9140835811202d7add"
     },
     "windows": {
-      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.4.0/WarpScout-X-2.4.0-windows-x64.zip",
-      "size": 16243570,
-      "sha256": "8e7880da5538d3c8bb9dab866add5ae518b56c20c9ff040946e28248344f854f"
+      "url": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.5.0/WarpScout-X-2.5.0-windows-x64.zip",
+      "size": 16376132,
+      "sha256": "a2f1cefba0a19e0a4703ead7154b7cb75b0db54f8c5ec3e51b4ea833b3e1b82b"
     }
   }
 }
