@@ -51,6 +51,17 @@
       },
       "versions": [
         {
+          "version": "2.3.2",
+          "date": "2026-12-12T10:58:57Z",
+          "localizedDescription": "- Canceling a scan now leaves interrupted IPs out of the completed count and shows how many are unfinished. Completed results remain available.\n- Scan progress and results show IP:port attempts separately from completed addresses, preliminary port discovery, and speed checks.\n- The scanner samples without replacement across supported subnets. The limit remains 24 addresses.",
+          "downloadURL": "https://github.com/warpscout-x/warpscout-x/releases/download/v2.3.2/WarpScout-X-2.3.2.ipa",
+          "size": 13232104,
+          "buildVersion": "13",
+          "buildNumber": "13",
+          "minOSVersion": "17.0",
+          "sha256": "e38bfbaace89adc4dd376991e1c1a4034fe40a21c481f6cc21f787ebcf096b3f"
+        },
+        {
           "version": "2.3.1",
           "date": "2026-12-12T10:24:19Z",
           "localizedDescription": "- Results filters now explain why DME (Moscow) is hidden by default. You can still remove it from the exclusion list.\n- Endpoint cards distinguish a skipped speed test from a failed download, including when a new tunnel connects to DME before the transfer starts.\n- The speed check counter includes processed checks even when no throughput value is available.\n\nThe default filters, tunnel checks, and profile export behavior are unchanged.",
